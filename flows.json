@@ -1,0 +1,99 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "4f65da47bae760c0",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Trigger Sensor 5s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 610,
+        "y": 360,
+        "wires": [
+            [
+                "7ee3ec83653b1b44"
+            ]
+        ]
+    },
+    {
+        "id": "7ee3ec83653b1b44",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Sensor Suhu & Kelembapan",
+        "func": "msg.payload = [\n    {\n        suhu: parseFloat((Math.random() * (32 - 24) + 24).toFixed(1)),\n        kelembapan: parseFloat((Math.random() * (80 - 55) + 55).toFixed(1))\n    },\n    {\n        lokasi: \"lab_sija\"\n    }\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 360,
+        "wires": [
+            [
+                "7ce749647c0f531b"
+            ]
+        ]
+    },
+    {
+        "id": "7ce749647c0f531b",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "2637c5c8504fe7a9",
+        "name": "InfluxdbOUT",
+        "measurement": "lingkungan",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "my-org",
+        "bucket": "iot-lingkungan",
+        "x": 1190,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "2637c5c8504fe7a9",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://192.168.51.170:8086",
+        "timeout": 10,
+        "rejectUnauthorized": false
+    },
+    {
+        "id": "118ebb9e279353d3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-influxdb": "0.7.0"
+        }
+    }
+]
