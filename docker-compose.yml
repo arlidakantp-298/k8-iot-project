@@ -44,13 +44,33 @@ services:
     image: grafana/grafana:latest
     container_name: grafana
     restart: unless-stopped
-    environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=adminpassword
     ports:
       - "3000:3000"
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+      - GF_AUTH_DISABLE_LOGIN_FORM=false
+      - GF_SECURITY_ALLOW_EMBEDDING=true
     volumes:
       - grafana_data:/var/lib/grafana
+
+  landing:
+    image: nginx:alpine
+    container_name: landing-portfolio
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./landing-page:/usr/share/nginx/html:ro
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-iot
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --edge-ip-version 4 run
+    env_file:
+      - .env
+    network_mode: host
 
 volumes:
   portainer_data:

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arlidaka Nabil Tsaqif Prasetya — Portfolio & IoT Monitoring</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-bold tracking-wider text-sky-400 text-lg">ARLIDAKA<span class="text-slate-100">.NTP</span></a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <a href="#architecture" class="hover:text-sky-400 transition">Arsitektur IoT</a>
+        <a href="#projects" class="hover:text-sky-400 transition">Proyek</a>
+      </div>
+      <!-- GANTI href DENGAN URL DASHBOARD SUHU & KELEMBAPAN KAMU -->
+      <a href="https://grafana.arlidakanabiltp.my.id/d/adnv8lh/monitoring-suhu-and-kelembapan?from=now-5m&to=now&timezone=browser&refresh=auto" target="_blank" rel="noopener"
+         class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">
+        Live Monitoring ↗
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section (2 Kolom: Teks + Foto Profil) -->
+  <section class="min-h-screen flex items-center pt-24 pb-16 px-6 relative">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.16),transparent_45%)] pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Kolom Kiri: Info & CTA -->
+      <div class="lg:col-span-7">
+        <div class="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-sky-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          System Online • Proxmox VE & Cloudflare Tunnel
+        </div>
+        <h1 class="hero-title text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+          Arlidaka Nabil Tsaqif Prasetya
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 mt-2">
+            Cloud, DevOps & IoT Engineer
+          </span>
+        </h1>
+        <p class="hero-desc text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-9">
+          Siswa XII SIJA SMKN 1 Cimahi. Membangun infrastruktur server tervirtualisasi, otomasi container Docker, serta sistem telemetri lingkungan berbasis ESP32, Node-RED, InfluxDB, dan Grafana.
+        </p>
+        <div class="hero-cta flex flex-wrap items-center gap-4">
+          <!-- GANTI href DENGAN URL LANGSUNG KE DASHBOARD SUHU & KELEMBAPAN -->
+          <a href="https://grafana.arlidakanabiltp.my.id/d/adnv8lh/monitoring-suhu-and-kelembapan?from=now-5m&to=now&timezone=browser&refresh=auto" target="_blank" rel="noopener"
+             class="glow-btn inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-base">
+            <span>Buka Dashboard Suhu & Kelembapan</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#architecture"
+             class="px-7 py-4 rounded-xl glass hover:border-sky-400/50 text-slate-200 font-semibold text-base transition">
+            Arsitektur Sistem
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Foto Profil -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="hero-photo w-full max-w-xs sm:max-w-sm">
+          <div class="profile-frame">
+            <img src="assets/arlidaka.jpeg"
+                 alt="Foto Arlidaka Nabil Tsaqif Prasetya"
+                 class="profile-img"
+                 onerror="this.src='https://placehold.co/480x600/0f172a/38bdf8?text=Upload+profile.jpg'" />
+          </div>
+          <div class="glass mt-4 px-4 py-3 rounded-xl flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-medium">XII SIJA B • SMKN 1 Cimahi</span>
+            <span class="text-sky-400 font-mono">Kelompok 8 PaaS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Arsitektur IoT Section -->
+  <section id="architecture" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-14">
+        <p class="text-sky-400 text-sm font-semibold uppercase tracking-widest mb-2">Pipeline Telemetri Kelompok 8</p>
+        <h2 class="text-3xl sm:text-4xl font-bold">Alur Data Sensor Real-Time</h2>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="card-item glass p-6 rounded-2xl">
+          <div class="text-sky-400 font-mono text-sm mb-2">01 / EDGE NODE</div>
+          <h3 class="text-xl font-bold mb-2">ESP32 & DHT22</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Akuisisi data suhu dan kelembapan udara secara berkala lalu dikirim via protokol HTTP/MQTT.</p>
+        </div>
+        <div class="card-item glass p-6 rounded-2xl">
+          <div class="text-sky-400 font-mono text-sm mb-2">02 / FLOW BROKER</div>
+          <h3 class="text-xl font-bold mb-2">Node-RED</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Parsing payload JSON, validasi ambang batas sensor, dan routing ke database time-series.</p>
+        </div>
+        <div class="card-item glass p-6 rounded-2xl">
+          <div class="text-sky-400 font-mono text-sm mb-2">03 / TIME-SERIES DB</div>
+          <h3 class="text-xl font-bold mb-2">InfluxDB 2.7</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Penyimpanan data historis telemetri pada bucket <code class="text-sky-300">iot-lingkungan</code>.</p>
+        </div>
+        <div class="card-item glass p-6 rounded-2xl">
+          <div class="text-sky-400 font-mono text-sm mb-2">04 / VISUALIZATION</div>
+          <h3 class="text-xl font-bold mb-2">Grafana & CF Tunnel</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Visualisasi grafik interaktif dengan eksposur aman tanpa membuka port publik melalui Cloudflare Tunnel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Projects Section -->
+  <section id="projects" class="py-24 px-6 border-t border-slate-800/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-14">
+        <p class="text-sky-400 text-sm font-semibold uppercase tracking-widest mb-2">Portofolio Pilihan</p>
+        <h2 class="text-3xl sm:text-4xl font-bold">Proyek & Infrastruktur</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="card-item glass p-8 rounded-2xl flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-sky-500/15 text-sky-300">IoT • Docker • Proxmox VE</span>
+            <h3 class="text-2xl font-bold mt-4 mb-3">Environmental Telemetry Platform</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Infrastruktur monitoring suhu & kelembapan berbasis container di atas VM Ubuntu Proxmox dengan reverse tunnel HTTPS otomatis.
+            </p>
+          </div>
+          <a href="https://grafana.arlidakanabiltp.my.id" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 font-semibold text-sm">
+            Buka Live Grafana Dashboard →
+          </a>
+        </div>
+        <div class="card-item glass p-8 rounded-2xl flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300">Full-Stack • React • TypeScript</span>
+            <h3 class="text-2xl font-bold mt-4 mb-3">Career Journey Platform (CJP)</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Aplikasi web pelacakan portofolio dan jalur karier berbasis micro-challenges dengan backend Express/Node.js dan Docker.
+            </p>
+          </div>
+          <span class="text-slate-500 text-sm font-mono">React • Tailwind CSS • Docker</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 px-6 border-t border-slate-800/60 text-center text-slate-500 text-sm">
+    © 2026 Arlidaka Nabil Tsaqif Prasetya • XII SIJA B — SMKN 1 Cimahi
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animasi Hero
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.from(".hero-badge", { y: 20, opacity: 0, duration: 0.6 })
+      .from(".hero-title", { y: 30, opacity: 0, duration: 0.8 }, "-=0.3")
+      .from(".hero-desc", { y: 24, opacity: 0, duration: 0.7 }, "-=0.45")
+      .from(".hero-cta", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
+      .from(".hero-photo", { scale: 0.92, y: 25, opacity: 0, duration: 0.85 }, "-=0.65");
+
+    // Animasi section heading saat di-scroll
+    gsap.utils.toArray(".reveal").forEach((el) => {
+      gsap.from(el, {
+        scrollTrigger: { trigger: el, start: "top 85%" },
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power2.out"
+      });
+    });
+
+    // Animasi stagger kartu saat di-scroll
+    gsap.utils.toArray(".card-item").forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: { trigger: card, start: "top 88%" },
+        y: 35,
+        opacity: 0,
+        duration: 0.65,
+        delay: (i % 4) * 0.1,
+        ease: "power2.out"
+      });
+    });
+  </script>
+</body>
+</html>
